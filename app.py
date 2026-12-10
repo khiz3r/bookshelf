@@ -422,6 +422,9 @@ def init_db():
         seed_default_books()
 
 
+# Run on import so the DB exists whether the app is started with
+# `python app.py` or via a production server like gunicorn (`gunicorn app:app`).
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     app.run(debug=True)
