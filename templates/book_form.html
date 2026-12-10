@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit Book" if book else "Add Book" }} - Book Shelf{% endblock %}
+{% block content %}
+<div class="modal" style="margin: 0 auto; box-shadow:0 1px 4px rgba(0,0,0,0.12);">
+  <h2>{{ "Edit Book" if book else "Add Book" }}</h2>
+  <form method="post" enctype="multipart/form-data">
+    <label>Title</label>
+    <input type="text" name="title" value="{{ book.title if book else '' }}" required>
+
+    <label>Author</label>
+    <input type="text" name="author" value="{{ book.author if book else '' }}">
+
+    <label>Genre</label>
+    <input type="text" name="genre" value="{{ book.genre if book else '' }}">
+
+    <label>Format</label>
+    <select name="format">
+      <option value="txt" {{ "selected" if book and book.format == "txt" }}>Plain text (.txt)</option>
+      <option value="md" {{ "selected" if book and book.format == "md" }}>Markdown (.md)</option>
+    </select>
+
+    <label>Visibility</label>
+    <select name="visibility">
+      <option value="private" {{ "selected" if not book or book.visibility == "private" }}>Private (only me)</option>
+      <option value="public" {{ "selected" if book and book.visibility == "public" }}>Public (community shelf)</option>
+    </select>
+
+    <label>Content (write it, or upload a .md/.txt file below to replace it)</label>
+    <textarea name="content" placeholder="Write your book content here...">{{ book.content if book else '' }}</textarea>
+
+    <label>Upload .md or .txt file (optional)</label>
+    <input type="file" name="file" accept=".md,.txt">
+
+    <div class="modal-actions">
+      <a href="{{ url_for('shelf') }}"><button class="btn secondary" type="button">Cancel</button></a>
+      <button class="btn" type="submit">Save</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Community Shelf - Book Shelf{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <form method="get" style="display:flex; flex:1; gap:8px;">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search title or author...">
+    <button class="btn" type="submit">Search</button>
+  </form>
+</div>
+
+{% if not books %}
+  <p class="empty-msg">No public books yet.</p>
+{% endif %}
+
+<div class="shelf">
+  {% for book in books %}
+  <div class="book-card">
+    <h3>{{ book.title }}</h3>
+    <p>by {{ book.author or "Unknown" }}</p>
+    <div class="tags">{{ book.genre }}</div>
+    <p style="font-size:12px;color:#999;">Shared by {{ book.owner.username }}</p>
+    <div class="book-actions">
+      <a href="{{ url_for('book_view', book_id=book.id) }}"><button style="background:#3b2f2f; width:100%;">Read</button></a>
+      <a href="{{ url_for('book_download', book_id=book.id) }}"><button style="background:#5c8a6a; width:100%;">Download</button></a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

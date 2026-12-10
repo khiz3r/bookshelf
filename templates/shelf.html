@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}My Shelf - Book Shelf{% endblock %}
+{% block content %}
+<div class="toolbar">
+  <form method="get" style="display:flex; flex:1; gap:8px;">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search title or author...">
+    <button class="btn" type="submit">Search</button>
+  </form>
+  <a href="{{ url_for('book_new') }}"><button class="btn">+ Add Book</button></a>
+</div>
+
+<div class="toolbar">
+  <a href="{{ url_for('export_json') }}"><button class="btn secondary">Export JSON</button></a>
+  <a href="{{ url_for('export_md') }}"><button class="btn secondary">Export Markdown (.zip)</button></a>
+
+  <form method="post" action="{{ url_for('import_json') }}" enctype="multipart/form-data" style="display:flex; gap:6px; align-items:center;">
+    <input type="file" name="file" accept=".json" required>
+    <button class="btn secondary" type="submit">Import JSON</button>
+  </form>
+
+  <form method="post" action="{{ url_for('import_md') }}" enctype="multipart/form-data" style="display:flex; gap:6px; align-items:center;">
+    <input type="file" name="files" accept=".md,.txt" multiple required>
+    <button class="btn secondary" type="submit">Import .md/.txt</button>
+  </form>
+</div>
+
+{% if not books %}
+  <p class="empty-msg">Your shelf is empty. Add your first book above.</p>
+{% endif %}
+
+<div class="shelf">
+  {% for book in books %}
+  <div class="book-card">
+    <h3>{{ book.title }}</h3>
+    <p>by {{ book.author or "Unknown" }}</p>
+    <div class="tags">{{ book.genre }}</div>
+    <span class="badge badge-{{ book.visibility }}">{{ book.visibility }}</span>
+    <p style="font-size:11px;color:#999;">Added: {{ book.date_added.strftime("%Y-%m-%d") if book.date_added else "" }}</p>
+    <div class="book-actions">
+      <a href="{{ url_for('book_view', book_id=book.id) }}"><button style="background:#3b2f2f">Read</button></a>
+      <a href="{{ url_for('book_edit', book_id=book.id) }}"><button style="background:#a4785f">Edit</button></a>
+      <a href="{{ url_for('book_download', book_id=book.id) }}"><button style="background:#5c8a6a">Download</button></a>
+      <form method="post" action="{{ url_for('book_delete', book_id=book.id) }}" onsubmit="return confirm('Delete this book?');" style="flex:1;">
+        <button type="submit" style="background:#b23b3b; width:100%;">Delete</button>
+      </form>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

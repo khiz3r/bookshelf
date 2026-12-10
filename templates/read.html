@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} - Book Shelf{% endblock %}
+{% block content %}
+<div class="modal" style="margin: 0 auto; box-shadow:0 1px 4px rgba(0,0,0,0.12);">
+  <h2>{{ book.title }}</h2>
+  <p style="color:#555;">by {{ book.author or "Unknown" }} {{ "— " ~ book.genre if book.genre }}</p>
+  {% if rendered %}
+    <div class="read-content markdown-body">{{ rendered | safe }}</div>
+  {% else %}
+    <div class="read-content">{{ book.content or "(No content)" }}</div>
+  {% endif %}
+  <div class="modal-actions">
+    <a href="{{ url_for('book_download', book_id=book.id) }}"><button class="btn secondary">Download</button></a>
+    <a href="javascript:history.back()"><button class="btn">Back</button></a>
+  </div>
+</div>
+{% endblock %}

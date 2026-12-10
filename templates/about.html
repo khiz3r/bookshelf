@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}About - Book Shelf{% endblock %}
+{% block content %}
+
+<div class="about-hero">
+  <div class="about-hero-icon">
+    <svg width="90" height="70" viewBox="0 0 90 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="58" width="62" height="6" rx="2" fill="#6b4a36"/>
+      <rect x="16" y="20" width="12" height="40" rx="2" fill="#2f9e5c"/>
+      <rect x="30" y="14" width="12" height="46" rx="2" fill="#2f6fe0"/>
+      <rect x="44" y="24" width="12" height="36" rx="2" fill="#d4455b"/>
+      <circle cx="78" cy="16" r="3" fill="#c9a86a"/>
+      <circle cx="70" cy="10" r="2" fill="#c9a86a"/>
+      <circle cx="82" cy="26" r="2" fill="#c9a86a"/>
+    </svg>
+  </div>
+  <div class="about-hero-text">
+    <h2>About Book Shelf</h2>
+    <p>
+      Book Shelf is a simple and easy-to-use web application that helps you manage your
+      personal book collection. You can add, search, and organize your books in one place.
+      It is designed to make keeping track of the books you read or plan to read more
+      convenient.
+    </p>
+  </div>
+</div>
+
+<h2 class="section-heading">Features</h2>
+<div class="features-grid">
+  <div class="feature-card">
+    <div class="feature-icon feature-icon-green">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+    </div>
+    <h3>Add Books</h3>
+    <p>Add new books with title, author and other details to your shelf.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon feature-icon-blue">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+    </div>
+    <h3>Search Books</h3>
+    <p>Quickly find books by title or author using the search bar.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon feature-icon-red">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+    </div>
+    <h3>Import &amp; Export</h3>
+    <p>Import books from a file or export your collection whenever you want.</p>
+  </div>
+  <div class="feature-card">
+    <div class="feature-icon feature-icon-purple">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21a8 8 0 0 0-16 0"/><circle cx="12" cy="7" r="4"/></svg>
+    </div>
+    <h3>Simple &amp; Clean</h3>
+    <p>A minimal and user-friendly interface to manage your books easily.</p>
+  </div>
+</div>
+
+<div class="info-grid">
+  <div class="info-card">
+    <h3>Purpose</h3>
+    <p>
+      This application was created as a personal project to demonstrate a simple book
+      management system. It can be used to keep track of books you have read, are
+      currently reading, or want to read in the future.
+    </p>
+  </div>
+  <div class="info-card">
+    <h3>Technologies Used</h3>
+    <div class="tech-tags">
+      <span class="tag tag-html">HTML</span>
+      <span class="tag tag-css">CSS</span>
+      <span class="tag tag-js">JavaScript</span>
+      <span class="tag tag-flask">Flask</span>
+      <span class="tag tag-sqlite">SQLite</span>
+    </div>
+    <p>Built using simple web technologies to keep it lightweight and easy to use.</p>
+  </div>
+</div>
+
+{% endblock %}
